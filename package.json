@@ -1,5 +1,6 @@
 {
-  "name": "@geolonia/open-reverse-geocoder",
+  "name": "@geolonia/poc-reverse-geocoder",
+  "private": true,
   "version": "0.0.7",
   "description": "",
   "main": "./dist/main.js",

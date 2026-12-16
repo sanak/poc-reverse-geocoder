@@ -1,4 +1,7 @@
-# @geolonia/open-reverse-geocoder
+# @geolonia/poc-reverse-geocoder
+
+> [!NOTE]
+> [`@geolonia/open-reverse-geocoder`](https://github.com/open-geocoding/open-reverse-geocoder) をフォークし、複数のベクトルタイルソース（法務省地図 XML 由来の地番など）を組み合わせられるようにした PoC です。npm には公開していません（`private: true`）。
 
 オープンソースかつ無料で利用できる逆ジオコーダーです。
 
@@ -17,14 +20,19 @@
 
 ## インストール方法
 
+npm には公開していないため、リポジトリをクローンしてビルドする。Node.js 22 以上が必要。
+
 ```
-$ npm install @geolonia/open-reverse-geocoder -S
+$ git clone git@github.com:geolonia/poc-reverse-geocoder.git
+$ cd poc-reverse-geocoder
+$ npm ci
+$ npm run build  # dist/main.js（UMD）を生成
 ```
 
 ## API
 
 ```
-const { openReverseGeocoder } = require(@geolonia/open-reverse-geocoder)
+const { openReverseGeocoder } = require('./dist/main.js')
 
 openReverseGeocoder([139.7673068, 35.6809591]).then(result => {
   console.log(result) // {"code": "13101", "prefecture": "東京都", "city": "千代田区"}
@@ -34,7 +42,7 @@ openReverseGeocoder([139.7673068, 35.6809591]).then(result => {
 または
 
 ```
-const { openReverseGeocoder } = require(@geolonia/open-reverse-geocoder)
+const { openReverseGeocoder } = require('./dist/main.js')
 
 const result = await openReverseGeocoder([139.7673068, 35.6809591])
 console.log(result) // {"code": "13101", "prefecture": "東京都", "city": "千代田区"}
@@ -42,14 +50,16 @@ console.log(result) // {"code": "13101", "prefecture": "東京都", "city": "千
 
 ## 開発者向け情報
 
+### 開発用コマンド
+
+```
+$ npm run build      # rollup で dist/main.js を生成
+$ npm run typecheck  # tsc --noEmit
+$ npm run lint       # eslint --fix（prettier 連携）
+$ npm test           # node:test + tsx による統合テスト（ネットワーク接続が必要）
+```
+
 ### タイルのビルド方法
-
-まず、このリポジトリをクローンする。
-
-```
-$ git clone git@github.com:geolonia/open-reverse-geocoder.git
-$ cd open-reverse-geocoder
-```
 
 タイルデータを用意するコマンドを実行するために必要な以下のツール群をインストールする。
 
