@@ -1,7 +1,27 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { openReverseGeocoder as geocoder } from './main'
+import {
+  DEFAULT_OPTIONS,
+  openReverseGeocoder,
+  type ReverseGeocodingOptions,
+} from './main'
+
+// TILES_BASE_URL を指定すると、公開中の GitHub Pages の代わりにそのベース URL のタイルを参照する。
+// CI ではリポジトリの docs/ をローカルで配信し、デプロイ前のタイルでテストする
+const PAGES_BASE_URL = 'https://sanak.github.io/poc-reverse-geocoder'
+const tilesBaseUrl = process.env.TILES_BASE_URL
+const options: ReverseGeocodingOptions = tilesBaseUrl
+  ? {
+      sources: DEFAULT_OPTIONS.sources.map((source) => ({
+        ...source,
+        tileUrl: source.tileUrl.replace(PAGES_BASE_URL, tilesBaseUrl),
+      })),
+    }
+  : DEFAULT_OPTIONS
+
+const geocoder = (lnglat: [number, number]) =>
+  openReverseGeocoder(lnglat, options)
 
 test('東京駅 [139.7673068, 35.6809591]', async () => {
   const res = await geocoder([139.7673068, 35.6809591])

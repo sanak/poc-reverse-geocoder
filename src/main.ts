@@ -84,7 +84,7 @@ const DEFAULT_MOJ_SOURCE: ReverseGeocodingSource = {
   },
 }
 
-const DEFAULT_OPTIONS: ReverseGeocodingOptions = {
+export const DEFAULT_OPTIONS: ReverseGeocodingOptions = {
   sources: [DEFAULT_ADMIN_SOURCE, DEFAULT_CENSUS_SOURCE, DEFAULT_MOJ_SOURCE],
 }
 

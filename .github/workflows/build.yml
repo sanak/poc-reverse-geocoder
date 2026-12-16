@@ -31,7 +31,12 @@ jobs:
       - run: npm run typecheck
       # --fix を付けずに実行し、整形漏れを CI で検出する
       - run: npx eslint
+      # 公開中の Pages ではなく、このコミットの docs/（admin / census のタイル）をローカルで配信してテストする
+      - name: Serve tiles in docs/ locally
+        run: python3 -m http.server 8000 --directory docs > /dev/null 2>&1 &
       - run: npm test
+        env:
+          TILES_BASE_URL: http://localhost:8000
 
       # artifact 名は matrix 間で重複できないため、GitHub Pages 用に 1 つだけアップロードする
       - uses: actions/upload-artifact@v7
