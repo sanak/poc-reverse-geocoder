@@ -49,7 +49,7 @@ export interface ReverseGeocodingOptions {
 
 const DEFAULT_ORG_SOURCE: ReverseGeocodingSource = {
   zoomBase: 10,
-  tileUrl: `https://geolonia.github.io/open-reverse-geocoder/tiles/{z}/{x}/{y}.pbf`,
+  tileUrl: `https://sanak.github.io/poc-reverse-geocoder/tiles/{z}/{x}/{y}.pbf`,
   layer: 'japanese-admins',
   attributeMap: {
     code: 'code',
