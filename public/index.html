@@ -93,7 +93,11 @@
         openReverseGeocoder(Object.values(center)).then(res => {
           console.log(res)
           if (res && res.code) {
-            document.querySelector('#address').innerText = `${res.prefecture}${res.city}${res.oaza || ''}${res.chome || ''}${res.koaza || ''}${res.chiban || ''}`
+            // 地番（法務省地図）が取れないときは、国勢調査 小地域の町丁・字等名で代用する
+            const detail = res.oaza || res.chome
+              ? `${res.oaza || ''}${res.chome || ''}${res.koaza || ''}${res.chiban || ''}`
+              : res.town || ''
+            document.querySelector('#address').innerText = `${res.prefecture}${res.city}${detail}`
           } else {
             document.querySelector('#address').innerText = '地図を動かしてください。'
           }

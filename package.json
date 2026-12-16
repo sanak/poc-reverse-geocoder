@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint --fix",
     "build": "rm -rf ./dist && rollup -c ./rollup.config.mjs",
+    "download": "bash bin/download.sh",
     "build:tiles": "bash bin/build.sh"
   },
   "author": "",
@@ -28,6 +29,7 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
+    "mapshaper": "^0.8.23",
     "prettier": "^3.10.3",
     "rollup": "^4.71.1",
     "tslib": "^2.9.1",

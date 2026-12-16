@@ -63,9 +63,9 @@ jobs:
           path: dist
       - name: 'Copy dist to public'
         run: cp --remove-destination -r dist/* public/
-      # 行政区域タイル（docs/tiles）を <Pages の URL>/tiles/{z}/{x}/{y}.pbf で配信する
+      # docs/<name>/tiles を <Pages の URL>/<name>/tiles/{z}/{x}/{y}.pbf で配信する（admin: 行政区域、census: 国勢調査 小地域）
       - name: 'Copy tiles to public'
-        run: cp -r docs/tiles public/tiles
+        run: cp -r docs/admin docs/census public/
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

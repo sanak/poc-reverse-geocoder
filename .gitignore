@@ -7,8 +7,9 @@
 /*.prj
 /*.shp
 /*.shx
-/docs/tiles/*
-!/docs/tiles/10
+# mb-util が出力する metadata.json などは除外し、ズームレベルのディレクトリだけをコミットする
+/docs/*/tiles/*
+!/docs/*/tiles/[0-9]*
 
 npm-debug.log*
 yarn-debug.log*

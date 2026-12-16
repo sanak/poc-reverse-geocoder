@@ -26,6 +26,10 @@ export interface ReverseGeocodingResult {
   koaza?: string
   chiban?: string
   chome?: string
+  /** 国勢調査 小地域（町丁・字等）の名称 */
+  town?: string
+  /** 国勢調査 小地域（町丁・字等）のコード（9 桁または 11 桁） */
+  town_code?: string
 }
 
 type LngLat = [number, number]
@@ -47,14 +51,24 @@ export interface ReverseGeocodingOptions {
   sources: ReverseGeocodingSource[]
 }
 
-const DEFAULT_ORG_SOURCE: ReverseGeocodingSource = {
+const DEFAULT_ADMIN_SOURCE: ReverseGeocodingSource = {
   zoomBase: 10,
-  tileUrl: `https://sanak.github.io/poc-reverse-geocoder/tiles/{z}/{x}/{y}.pbf`,
-  layer: 'japanese-admins',
+  tileUrl: `https://sanak.github.io/poc-reverse-geocoder/admin/tiles/{z}/{x}/{y}.pbf`,
+  layer: 'admin',
   attributeMap: {
     code: 'code',
     prefecture: 'prefecture',
     city: 'city',
+  },
+}
+
+const DEFAULT_CENSUS_SOURCE: ReverseGeocodingSource = {
+  zoomBase: 13,
+  tileUrl: `https://sanak.github.io/poc-reverse-geocoder/census/tiles/{z}/{x}/{y}.pbf`,
+  layer: 'census',
+  attributeMap: {
+    town: 'town',
+    town_code: 'town_code',
   },
 }
 
@@ -71,7 +85,7 @@ const DEFAULT_MOJ_SOURCE: ReverseGeocodingSource = {
 }
 
 const DEFAULT_OPTIONS: ReverseGeocodingOptions = {
-  sources: [DEFAULT_ORG_SOURCE, DEFAULT_MOJ_SOURCE],
+  sources: [DEFAULT_ADMIN_SOURCE, DEFAULT_CENSUS_SOURCE, DEFAULT_MOJ_SOURCE],
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -131,7 +145,7 @@ export const singleGeocode: (
   inputOptions = {},
 ) => {
   const options: ReverseGeocodingSource = {
-    ...DEFAULT_ORG_SOURCE,
+    ...DEFAULT_ADMIN_SOURCE,
     ...inputOptions,
   }
 
