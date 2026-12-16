@@ -1,10 +1,9 @@
 // import type { Feature } from 'geojson'
-import turfBooleanPointInPolygon from '@turf/boolean-point-in-polygon'
+import { booleanPointInPolygon as turfBooleanPointInPolygon } from '@turf/boolean-point-in-polygon'
 import { lngLatToGoogle } from 'global-mercator'
-import Protobuf from 'pbf'
-import _fetch from 'cross-fetch'
+import { PbfReader } from 'pbf'
 import { VectorTile } from '@mapbox/vector-tile'
-import { Feature, GeoJsonProperties, MultiPolygon, Polygon } from 'geojson'
+import type { Feature, GeoJsonProperties, MultiPolygon, Polygon } from 'geojson'
 
 const isBrowser = !(
   typeof process === 'object' &&
@@ -12,8 +11,7 @@ const isBrowser = !(
   typeof process.versions.node !== 'undefined'
 )
 
-const fetch: typeof _fetch = isBrowser ? _fetch.bind(window) : _fetch
-
+// Node.js (>= 18) の標準 fetch は、ブラウザでは禁止ヘッダーの Origin も送信できる
 const DEFAULT_FETCH_HEADERS: HeadersInit = isBrowser
   ? {}
   : {
@@ -115,7 +113,7 @@ async function getTile(
   } else {
     const buffer = await res.arrayBuffer()
     try {
-      tile = new VectorTile(new Protobuf(buffer))
+      tile = new VectorTile(new PbfReader(buffer))
     } catch (e) {
       console.warn('Caught error when parsing vector tile, ignoring...', e)
       tile = false
@@ -204,7 +202,7 @@ export async function openReverseGeocoder(
   )
   const output: Partial<ReverseGeocodingResult> = {}
   for (const result of rawResults) {
-    if (typeof result === undefined) continue
+    if (result === undefined) continue
     Object.assign(output, result)
   }
   if ('code' in output && 'prefecture' in output && 'city' in output) {

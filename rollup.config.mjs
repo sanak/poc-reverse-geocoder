@@ -14,22 +14,13 @@ export default {
       format: 'umd',
       sourcemap: true,
       name: 'ReverseGeocoder',
-      globals: {
-        'cross-fetch': 'window.fetch',
-      },
     },
-    // {
-    //   file: packageJson.module,
-    //   format: 'esm',
-    //   sourcemap: true,
-    // },
   ],
   plugins: [
+    resolve({ browser: true }),
     commonjs({
       requireReturnsDefault: true,
     }),
     typescript(),
-    resolve(),
   ],
-  external: ['cross-fetch'],
 }

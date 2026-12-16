@@ -1,6 +1,10 @@
 {
-  "extends": "@tsconfig/node16/tsconfig.json",
+  "extends": "@tsconfig/node24/tsconfig.json",
   "compilerOptions": {
+    // rollup がバンドルするため、モジュール解決はバンドラー向けにする
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2024", "DOM"],
     "preserveConstEnums": true,
     "esModuleInterop": true
   },
